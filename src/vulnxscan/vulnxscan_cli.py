@@ -85,6 +85,8 @@ def getargs(args=None):
         "is also specified."
     )
     triagegr.add_argument("--nixprs", help=helps, action="store_true")
+    helps = "Run nix command with --impure"
+    parser.add_argument("--impure", help=helps, action="store_true")
     add_version_argument(parser)
     return parser.parse_args(args)
 
@@ -118,7 +120,9 @@ def _run(args):
         sbom_cdx_path = target_path
         sbom_csv_path = None
     else:
-        target = resolve_nix_target(args.TARGET, buildtime=args.buildtime)
+        target = resolve_nix_target(
+            args.TARGET, buildtime=args.buildtime, impure=args.impure
+        )
         target_path = target.path
         sbom_artifact = generate_temp_sbom(
             target_path,

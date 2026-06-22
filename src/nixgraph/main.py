@@ -69,6 +69,9 @@ def getargs(args=None):
     helps = "Show nix store path in node label, together with package name"
     parser.add_argument("--pathnames", help=helps, action="store_true")
 
+    helps = "Run nix command with --impure"
+    parser.add_argument("--impure", help=helps, action="store_true")
+
     add_verbose_argument(parser)
 
     return parser.parse_args(args)
@@ -89,7 +92,9 @@ def main():
 
 
 def _run(args):
-    target = resolve_nix_target(args.NIXREF, buildtime=args.buildtime)
+    target = resolve_nix_target(
+        args.NIXREF, buildtime=args.buildtime, impure=args.impure
+    )
     deps = load_dependencies(target.path, args.buildtime)
     draw_dependencies(deps, args)
 

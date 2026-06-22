@@ -69,6 +69,8 @@ def getargs(args=None):
     parser.add_argument(
         "-o", "--out", nargs="?", help=helps, default="nix_outdated.csv"
     )
+    helps = "Run nix command with --impure"
+    parser.add_argument("--impure", help=helps, action="store_true")
     add_version_argument(parser)
     add_verbose_argument(parser)
     return parser.parse_args(args)
@@ -126,7 +128,9 @@ def main():
 
 
 def _run(args):
-    target = resolve_nix_target(args.NIXREF, buildtime=args.buildtime)
+    target = resolve_nix_target(
+        args.NIXREF, buildtime=args.buildtime, impure=args.impure
+    )
     scan_data = collect_outdated_scan_data(
         target.path,
         args.buildtime,
